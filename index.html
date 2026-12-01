@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeXFlow — LaTeX 語法互動練習網</title>
+
+  <!-- KaTeX 數學公式渲染套件 (CDN) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 頂部導覽列（僅於教學與練習模式顯示） -->
+  <header id="top-navbar" class="navbar hidden">
+    <div class="nav-left">
+      <button id="logo-btn" class="logo" type="button" title="回到首頁">
+        <span class="logo-tex">T<sub>E</sub>X</span>Flow
+      </button>
+    </div>
+
+    <div class="nav-right">
+      <!-- Vim 模式開關 -->
+      <button
+        id="vim-toggle-btn"
+        class="toggle-pill"
+        type="button"
+        aria-pressed="false"
+        title="切換 Vim 編輯模式（支援 hjkl 移動）"
+      >
+        <span class="pill-dot"></span>
+        <span>Vim</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 首頁視圖 ==================== -->
+    <section id="home-view" class="view active">
+      <div class="home-center">
+        <div class="banner">
+          <h1 class="home-brand"><span class="logo-tex">T<sub>E</sub>X</span>Flow</h1>
+          <p class="banner-desc">
+            這是一個專為初學者與課堂練習設計的 LaTeX 互動網站。看著畫面上的數學方程式，
+            輸入對應的 LaTeX 語法並即時預覽結果，還可自由切換 <strong>Vim 移動模式</strong>，
+            從基礎教學一步步進階到自由實戰！
+          </p>
+        </div>
+
+        <div class="mode-grid">
+          <button id="start-tutorial-btn" class="mode-card" type="button">
+            <h2>教學</h2>
+          </button>
+
+          <button id="start-practice-btn" class="mode-card" type="button">
+            <h2>練習</h2>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 練習工作區視圖 (教學 & 練習共用) ==================== -->
+    <section id="workspace-view" class="view">
+      <!-- 頂部控制列：返回、練習模式置中標題、提示/跳過 -->
+      <div class="workspace-toolbar">
+        <button id="back-home-btn" class="btn btn-ghost" type="button">
+          ← 返回首頁
+        </button>
+
+        <h2 id="toolbar-problem-title" class="toolbar-problem-title hidden"></h2>
+
+        <div class="toolbar-right">
+          <button id="toggle-hint-btn" class="btn btn-ghost" type="button">
+            提示
+          </button>
+          <button id="skip-btn" class="btn btn-ghost" type="button">
+            跳過
+          </button>
+        </div>
+      </div>
+
+      <!-- 題目標題與文字提示區 -->
+      <div id="info-strip" class="info-strip">
+        <div id="problem-title-row" class="problem-title-row">
+          <h2 id="problem-title">關卡標題</h2>
+        </div>
+        <p id="problem-hint" class="problem-hint"></p>
+      </div>
+
+      <!-- 主工作區：左半邊輸入區，右半邊上下兩塊（上：預覽，下：目標） -->
+      <div class="workspace-main-grid">
+        <!-- 左半邊：編輯器區 -->
+        <div class="editor-column">
+          <div class="editor-wrapper">
+            <div class="editor-header">
+              <span>輸入區</span>
+              <span id="vim-cheat-mini" class="vim-cheat-mini hidden">
+                Vim：<code>Esc</code> 一般 ｜ <code>i</code>/<code>a</code> 插入 ｜ <code>h j k l</code> 移動 ｜ <code>w</code>/<code>b</code> 跳詞 ｜ <code>0</code>/<code>$</code> 行首尾 ｜ <code>x</code> 刪字 ｜ <code>u</code> 復原
+              </span>
+            </div>
+
+            <div class="textarea-box">
+              <textarea
+                id="latex-input"
+                class="latex-textarea"
+                rows="8"
+                spellcheck="false"
+                autocomplete="off"
+                autocapitalize="off"
+              ></textarea>
+            </div>
+
+            <!-- 底部狀態列（左側 Vim 模式狀態，右側 Row/Col） -->
+            <div class="editor-footer">
+              <div class="vim-status-bar">
+                <span id="vim-mode-indicator" class="vim-mode-tag hidden">-- NORMAL --</span>
+              </div>
+
+              <div class="editor-actions">
+                <span id="cursor-pos" class="cursor-pos">Row 1, Col 1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右半邊：上為預覽，下為目標 -->
+        <div class="math-panels">
+          <div class="math-card" id="preview-card">
+            <div class="card-label">
+              <span>預覽</span>
+              <span id="syntax-error-badge" class="error-badge hidden">語法尚未完成</span>
+            </div>
+            <div id="user-render" class="math-display"></div>
+          </div>
+
+          <div class="math-card" id="target-card">
+            <div class="card-label">目標</div>
+            <div id="target-render" class="math-display"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="problems.js"></script>
+  <script defer src="latex-doc.js"></script>
+  <script defer src="vim.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
