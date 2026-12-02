@@ -64,6 +64,10 @@
           <button id="start-practice-btn" class="mode-card" type="button">
             <h2>練習</h2>
           </button>
+
+          <button id="start-ai-btn" class="mode-card" type="button">
+            <h2>出題</h2>
+          </button>
         </div>
       </div>
     </section>
@@ -86,6 +90,40 @@
             跳過
           </button>
         </div>
+      </div>
+
+      <!-- AI 出題設定區（僅於「出題」模式顯示） -->
+      <div id="ai-panel" class="ai-panel hidden">
+        <div class="ai-key-row">
+          <label for="ai-api-key">Gemini API Key：</label>
+          <input
+            id="ai-api-key"
+            class="ai-input"
+            type="password"
+            placeholder="貼上免費 API Key（僅存於你的瀏覽器）"
+            autocomplete="off"
+          />
+          <a
+            class="ai-key-link"
+            href="https://aistudio.google.com/apikey"
+            target="_blank"
+            rel="noopener noreferrer"
+          >免費取得 Key ↗</a>
+        </div>
+
+        <div class="ai-row">
+          <input
+            id="ai-topic-input"
+            class="ai-input"
+            type="text"
+            placeholder="輸入想練習的數學主題（例如：分部積分、線性代數特徵值、泰勒展開式）"
+          />
+          <button id="ai-topic-btn" class="btn btn-accent btn-sm" type="button">
+            生成題目
+          </button>
+        </div>
+
+        <div id="ai-status" class="ai-status hidden"></div>
       </div>
 
       <!-- 題目標題與文字提示區 -->
@@ -153,6 +191,7 @@
 
   <script defer src="problems.js"></script>
   <script defer src="latex-doc.js"></script>
+  <script defer src="ai.js"></script>
   <script defer src="vim.js"></script>
   <script defer src="app.js"></script>
 </body>
